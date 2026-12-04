@@ -1,0 +1,25 @@
+{
+  "note": "should_trigger: swe-expert must be loaded. Near misses: it must NOT be loaded (trivial edits, other skills' domains, non-engineering). split: train/test 60/40. Run 3x per query on OpenCode (check the export for a skill tool call) and Claude Code.",
+  "queries": [
+    {"q": "Audit this repo and tell me where the tech debt is worst", "should_trigger": true, "split": "train"},
+    {"q": "Can I safely delete these unused utility classes?", "should_trigger": true, "split": "train"},
+    {"q": "Review this PR, most of it was written by Copilot", "should_trigger": true, "split": "train"},
+    {"q": "This 900-line service has no tests and I need to change it, how do I start?", "should_trigger": true, "split": "train"},
+    {"q": "We have three copies of the date parsing logic, should I merge them?", "should_trigger": true, "split": "train"},
+    {"q": "Our CI takes 40 minutes and tests are flaky, what should we fix first?", "should_trigger": true, "split": "train"},
+    {"q": "Write an AGENTS.md for this monorepo", "should_trigger": true, "split": "test"},
+    {"q": "Rename a database column without downtime", "should_trigger": true, "split": "test"},
+    {"q": "Should we rewrite the billing module from scratch?", "should_trigger": true, "split": "test"},
+    {"q": "Is 80% coverage enough or should we try mutation testing?", "should_trigger": true, "split": "test"},
+    {"q": "Fix the typo in the README heading", "should_trigger": false, "split": "train"},
+    {"q": "What Loom version do I need for Fabric 1.21.4?", "should_trigger": false, "split": "train"},
+    {"q": "Design a landing page hero section with a gradient", "should_trigger": false, "split": "train"},
+    {"q": "Explain what a monad is", "should_trigger": false, "split": "train"},
+    {"q": "Rename this variable from x to count", "should_trigger": false, "split": "train"},
+    {"q": "Draft an email to the accountant about Q3 invoices", "should_trigger": false, "split": "train"},
+    {"q": "Port my NeoForge mod from 1.21.1 to 1.21.5", "should_trigger": false, "split": "test"},
+    {"q": "Make an animated chart for my YouTube Short", "should_trigger": false, "split": "test"},
+    {"q": "What does this regex match?", "should_trigger": false, "split": "test"},
+    {"q": "Summarize this PDF contract", "should_trigger": false, "split": "test"}
+  ]
+}
