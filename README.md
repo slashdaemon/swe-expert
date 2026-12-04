@@ -29,6 +29,7 @@ OpenCode TUI, or `/swe-expert` in Claude Code. Known gap: headless `opencode run
 | `tools/hotspots.py` | Read-only churn × size ranking with author counts (stdlib) | yes |
 | `docs/reference.md` | The full cited handbook the payload is condensed from (sources list lives here) | no |
 | `scripts/lint.py` | Budget and routing checks | no |
+| `scripts/package.py`, `.github/workflows/release.yml` | Build `dist/swe-expert.skill` from a git ref; publish it on a `v*` tag | no |
 | `scripts/skill.ps1`, `scripts/skill.sh` | install / diff / pull / uninstall / status against `~/.claude/skills` | no |
 | `evals/triggers.json`, `evals/scenarios.jsonl` | 20-query trigger set (only relevant if the flag is ever removed); 10 scenario prompts with regex checks | no |
 
@@ -42,6 +43,11 @@ OpenCode TUI, or `/swe-expert` in Claude Code. Known gap: headless `opencode run
 4. Record what changed and what was verified in `CHANGELOG.md`.
 
 ## Install
+
+From a release: download `swe-expert.skill` from the GitHub release. In the Claude apps, upload it as a skill;
+for Claude Code or OpenCode, unzip it into your skills directory (it holds one `swe-expert/` folder).
+
+From a checkout:
 
 ```powershell
 ./scripts/skill.ps1 install     # copy payload -> ~/.claude/skills/swe-expert

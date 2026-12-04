@@ -29,6 +29,17 @@ python tools/hotspots.py <repo> [--since 1.year] [--top 20]   # the shipped tool
    tokens don't rise. `evals/triggers.json` matters only if the invocation flag is ever removed.
 4. Record what changed and what was verified in `CHANGELOG.md`.
 
+## Releasing
+
+1. Add the `CHANGELOG.md` entry and push main.
+2. Tag with an annotated tag whose subject is the release title and whose body is the Markdown release notes:
+   `git tag -a --cleanup=verbatim vX.Y.Z -F notes.txt && git push origin vX.Y.Z` (without `--cleanup=verbatim`
+   git drops `#` headings as comments).
+3. `.github/workflows/release.yml` lints the tag, builds `dist/swe-expert.skill` with `python -I scripts/package.py
+   <ref>` (from git, not the working tree; same commit gives the same bytes) and publishes it with its `.sha256`.
+
+Semver on the payload: major = a path or routing change that breaks layout, minor = new content, patch = fixes.
+
 ## Rules
 
 - **Edit the repo, not the installed copy.** `scripts/skill.ps1 diff`, then `pull` if it was edited in place.

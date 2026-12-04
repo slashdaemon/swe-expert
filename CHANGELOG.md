@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0 — first public release
+
+- MIT License (The Block Academy LLC). Removed project-specific context from the handbook and repo docs.
+- Added `scripts/package.py` and a tag-triggered release workflow that publishes `swe-expert.skill` with its sha256.
+- Payload unchanged from 2026.11.30.
+
 ## 2026.11.30 — explicit invocation only
 
 - Added `disable-model-invocation: true`: the skill loads only via `@swe-expert` (OpenCode) or
